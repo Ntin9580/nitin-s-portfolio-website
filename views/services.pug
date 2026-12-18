@@ -1,0 +1,146 @@
+extends base.pug
+
+block scripts
+  script(src='/static/index.js')
+
+block style
+    style
+        include ../static/services.css
+
+block content
+
+  #section1
+
+    .sec1text
+
+      h4 OUR SERVICES
+
+      h1= title.text
+
+      .sec1-line
+
+      p= metaDescription.text
+
+      .sec1box
+      
+        a(href="/contact") Discuss Your Project
+        a(href="/work") View My Work
+
+    .sec1image
+
+      if heroImage
+
+        img(src=heroImage.url)
+        h2 Photography Website 
+        p Full Stack • Responsive • Node.js • MongoDB
+        a(href="/work") View Live Demo ↗
+
+  #section2 
+
+    if sec2content
+
+      .sec2heading
+
+        .sec2heading-line
+
+        h1= sec2content.sec2heading
+
+      .sec2para
+
+        p= sec2content.sec2para1
+
+        .sec2para-line
+
+        p= sec2content.sec2para2
+
+  #section3 
+
+    h1 Everything Your Website Needs to
+    em Get Started
+
+    .sec3-line
+
+    #section3box
+
+      each feature in features
+
+        .sec3box 
+
+          h2= feature.featureheading
+          p= feature.featureDescription1
+          p= feature.featureDescription2
+
+
+  #section4 
+    
+    h4 PROCESS
+
+    h1 From Idea to Live Website
+
+    .sec4-line
+
+    p We follow a clean and structured 4 step process to turn ideas into impactful results. From understanding your goals to launching and optimizing the final solution, each step is design to ensure clearity, effeciency.
+
+    #section4box 
+      
+      each item, index in process
+
+        .sec4box 
+
+          h2= item.processheading
+
+          p= item.processDescription
+
+        
+
+  #section5
+
+    .faq-container
+
+      .faq-heading
+
+        span FAQS
+
+        h1 A few things
+        em worth knowing.
+
+      .faq-content
+
+        each faq in services.content
+
+          if faq.type === "faqs"
+
+            .faq-item
+
+              .faq-question
+
+                span= faq.question
+
+                button.faq-toggle(
+                  type="button"
+                  aria-expanded="false"
+                  aria-label="Show answer"
+                ) +
+
+              .faq-answer
+
+                p= faq.answer
+
+  #section6 
+
+        if cta 
+
+          h1= cta.ctaTitle
+
+          p= cta.ctaDescription
+
+        .sec9box#sec9box1
+
+          h3 Prefer WhatsApp?
+          a(href="https://wa.me/917376426350") [Chat on WhatsApp]
+
+        .sec9box#sec9box2
+
+          h3 Prefer Email?
+          a(href="https://mail.google.com/mail/?view=cm&fs=1&to=roberthooknoob9580@gmail.com?subject=Website%20Inquiry&body=Hi%20Nitin,%20I%20want%20to%20discuss%20a%20website"
+    target="_blank") [Mail your Requirements]

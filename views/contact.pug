@@ -1,0 +1,101 @@
+extends base.pug
+
+block scripts
+  script(src='/static/contact.js' defer)
+
+block style
+    style
+      include ../static/contact.css
+
+block content
+
+  #form
+
+    .formtext
+      p Start a Conversation
+      h1 Send Your Project Enquiry
+      p.form-description Tell me about your project, and I'll get back to you.
+      .footerline
+      .formfooter
+        a(href="https://mail.google.com/mail/?view=cm&fs=1&to=roberthooknoob9580@gmail.com?subject=Website%20Inquiry&body=Hi%20Nitin,%20I%20want%20to%20discuss%20a%20website"
+        target="_blank") Prefer Email?
+        a(href="https://wa.me/917376426350") Prefer WhatsApp?
+
+    form#enquiryForm(action="/contact" method="POST")
+
+      .formbox#formbox1
+
+        .formbox11
+
+          label(for="name") Your Name
+          input.myinput(
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+          maxlength="100"
+          )
+
+        .formbox12
+
+          label(for="email") Your Email
+          input.myinput(
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email address"
+          required
+          maxlength="254"
+          )
+
+      .formbox#formbox2
+
+        .formbox21
+
+          label(for="phone") Phone Number
+          input.myinput(
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          required
+          maxlength="20"
+          )
+
+        .formbox22
+
+          label(for="projectType") What do you need?
+          select.myinput(
+            id="projectType"
+            name="projectType"
+            required
+          )
+            option(value="" disabled selected) Select a service
+            option(value="Business Website") Business Website
+            option(value="E-commerce Website") E-commerce Website
+            option(value="Website Redesign") Website Redesign
+            option(value="Landing Page") Landing Page
+            option(value="Web Application") Web Application
+            option(value="Other") Other
+
+      br
+
+      label(for="requirements") Tell me about your project
+      textarea.myinput(
+        id="requirements"
+        name="requirements"
+        placeholder="Describe your website, features, or requirements..."
+        rows="5"
+        required
+        minlength="10"
+        maxlength="5000"
+      )
+
+      button#submitBtn(type="submit") Send Enquiry
+
+      #notification(
+      role="status"
+      aria-live="polite"
+      hidden
+      )

@@ -1,0 +1,34 @@
+extends base.pug
+
+block scripts
+  script(src='/static/index.js')
+
+block style
+    style
+        include ../static/blog.css
+
+block content
+  main.article-page
+        header.article-header
+            h1= blog.title
+            p.article-description= blog.shortdesc
+
+        article.article-content
+            each block in blog.content
+                if block.type === "heading"
+                    h1.article-heading= block.text
+
+                else if block.type === "paragraph"
+                    p.article-paragraph= block.text
+
+                else if block.type === "list"
+                    ul.article-list
+                        each item in block.items
+                            li= item
+
+                else if block.type === "image"
+                    figure.article-figure
+                        img(
+                            src=block.url,
+                            alt=block.alt || ""
+                        )

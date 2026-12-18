@@ -1,0 +1,229 @@
+extends base.pug
+
+block scripts
+  script(src='/static/index.js' defer)
+
+block style
+    style
+        include ../static/style1.css
+
+block content
+
+    #herosection 
+
+      #herobox 
+
+        .heroboxtext
+
+          h1 Websites Built to Make Your
+          em.herotext Business Stand Out
+
+          .heroline
+
+          p I design and develop fast, responsive and custom websites for businesses, creators and growing brands
+
+          .hero-a
+
+            a.btn(href="/work") View My Work →
+            a.btn(href="/contact") Start a Project →
+
+        .heroboximage 
+
+          img(src="static/images/Screenshot 2026-09-01 004758.png")
+
+          h2 Photography Website 
+          p Full Stack • Responsive • Node.js • MongoDB
+          a(href="https://photographer-website-3ewe.onrender.com/") View Live Demo ↗
+
+      #section1 
+
+        .techonlogies
+
+          p.two 02
+          p.content TOOLS AND EXPERTISE
+
+        h1 Modern Tools,
+        em Thoughtful results.
+
+        p.p-sec1 I use a focused set of technologies to build fast, accessible, and maintainable digital products—without unnecessary complexity
+
+        .section2-line
+
+        .language#language1
+
+          
+          span.sec1
+            span.element#html <>
+            span.content HTML 
+          span.sec1
+            span.element#css #
+            span CSS 
+          span.sec1
+            span.element#js JS
+            span.content JavaScript 
+          span.sec1
+            span.element#node-js N
+            span.content Node.js 
+
+        .language#language2
+
+          span.sec1
+            span.element#mongodb M
+            span.content Mongodb 
+          span.sec1
+            span.element#express Ex
+            span.content Express.js 
+          span.sec1
+            span.element#pug P
+            span.content Pug 
+          span.sec1
+            span.element#api {}
+            span.content Rest API's
+
+        //- h3 CAPABILITIES
+        //- p.sec1 Multiple responsive websites built
+        //- p.sec1 Full-stack development
+        //- p.sec1 Live deployed projects
+        //- p.sec1 Backend Integration
+
+      #section2 
+
+        h1 What I Can Build For You
+
+        h2 From professional business websites to custom web applications, I build websites around your goals and requirements
+
+        #card 
+
+          each service in services
+          
+            .card
+
+              h4 ↝
+              h3 #{service.title}
+              p #{service.metaDescription}
+              a(href=`/services/${service.slug}`) Explore Services →
+
+
+      #section4 
+
+        h1 Why Work With Me
+
+        .section4container
+
+          .sec4box#sec4box1
+
+            .section4box#sec4box11
+
+              img(src="static/images/gear-wrench.png", alt="") 
+
+              h2 Custom Development 
+              p Your website is built around your actual requirements instead of forcing your business into a template
+            .section4box#sec4box12
+
+              img(src="static/images/smartphone.png", alt="")
+
+              h2 Responsive by Design
+              p The website is designed to work across mobile, tablet and desktop
+
+          .sec4box#sec4box2
+
+            .section4box#sec4box21
+
+              img(src="static/images/experience.png", alt="")
+
+              h2 Modern User Experience
+              p Clean layouts, smooth interactions and clear navigation without unnecessary complexity
+
+            .section4box#sec4box22
+
+              img(src="static/images/chat (1).png", alt="")
+
+              h2 Direct Communication
+              p You communicate directly with the developer working on your project
+
+      #section5 
+
+        h1 How It Works
+
+        #section5box
+
+          .sec5box#sec5box1
+
+            h2 01
+            h3 Discuss
+            p Tell me about your business and requirements
+
+          .arrow
+
+          .sec5box#sec5box1
+
+            h2 02
+            h3 Plan
+            p We define pages, features and project scope
+
+          .arrow
+
+          .sec5box#sec5box1
+
+            h2 03
+            h3 Build
+            p Development begins after approval
+
+          .arrow
+
+          .sec5box#sec5box1
+
+            h2 04
+            h3 Review 
+            p You review the website and request changes
+
+          .arrow
+
+          .sec5box#sec5box1
+
+            h2 05
+            h3 Launch
+            p The final website goes live
+
+      #section8
+
+        .section8heading
+
+          h1 Practical Insights on Websites,
+          h2 Development and Growing Online
+
+          p Explore articles about web development, website design and digital growth.
+
+        #articles
+
+          each blog in articles
+
+            .article
+
+              .articlecontent
+
+                span.articlecategory Web Development
+
+                h3 #{blog.title}
+
+                p #{blog.shortdesc}
+
+                a(href=`/blog/${blog.slug}`) Read Article →
+
+      #section9 
+
+        h1 Have a project
+        h1 in Mind? Let's Build it!
+        p We are not just building Websites, we're creating experiences. Let's Talk about what we can build together
+        p Tell me what you're looking to build. I'll get back to you with the next steps
+
+        .sec9box#sec9box1
+
+          h3 Prefer WhatsApp?
+          a(href="https://wa.me/917376426350") [Chat on WhatsApp]
+
+        .sec9box#sec9box2
+
+          h3 Prefer Email?
+          a(href="https://mail.google.com/mail/?view=cm&fs=1&to=roberthooknoob9580@gmail.com?subject=Website%20Inquiry&body=Hi%20Nitin,%20I%20want%20to%20discuss%20a%20website"
+    target="_blank") [Mail your Requirements]
